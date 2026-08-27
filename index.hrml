@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RandomRoast</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #09090b;
+            --card: #111113;
+            --card2: #18181b;
+            --border: #27272a;
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --accent: #f97316;
+            --accent2: #fb923c;
+            --green: #22c55e;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #251208 0%,
+                    #09090b 42%
+                );
+
+            color: var(--text);
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            border-bottom: 1px solid var(--border);
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            max-width: 900px;
+            margin: auto;
+            padding: 18px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .counter {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .counter strong {
+            color: var(--accent2);
+        }
+
+        /* MAIN */
+
+        main {
+            width: 100%;
+            max-width: 700px;
+            margin: auto;
+
+            padding: 60px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 9vw, 68px);
+            letter-spacing: -3px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: rgba(17, 17, 19, 0.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* MODE BUTTONS */
+
+        .modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+
+            margin-bottom: 22px;
+        }
+
+        .mode {
+            padding: 11px 8px;
+
+            background: var(--card2);
+
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            color: var(--muted);
+
+            font-weight: 700;
+            font-size: 12px;
+
+            cursor: pointer;
+
+            transition:
+                0.2s ease;
+        }
+
+        .mode:hover {
+            border-color: var(--accent);
+        }
+
+        .mode.active {
+            background:
+                rgba(249, 115, 22, 0.12);
+
+            border-color: var(--accent);
+
+            color: var(--accent2);
+        }
+
+        /* QUOTE BOX */
+
+        .quote-box {
+            min-height: 230px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #18181b,
+                    #111113
+                );
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            padding: 35px 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            margin-bottom: 18px;
+        }
+
+        .quote {
+            font-size: clamp(21px, 4vw, 30px);
+
+            line-height: 1.4;
+
+            font-weight: 750;
+
+            letter-spacing: -0.5px;
+        }
+
+        .quote::before {
+            content: '"';
+            color: var(--accent);
+        }
+
+        .quote::after {
+            content: '"';
+            color: var(--accent);
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .main-button {
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: var(--accent);
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 850;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                background 0.2s;
+        }
+
+        .main-button:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+        }
+
+        .copy-button {
+            padding: 15px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            background: var(--card2);
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+        }
+
+        .copy-button:hover {
+            border-color: var(--accent);
+        }
+
+        /* COPY MESSAGE */
+
+        .copy-message {
+            text-align: center;
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            margin-top: 12px;
+
+            height: 15px;
+
+            opacity: 0;
+
+            transition: opacity 0.2s;
+        }
+
+        .copy-message.show {
+            opacity: 1;
+        }
+
+        /* EXTRA */
+
+        .extra {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            margin-top: 18px;
+        }
+
+        .extra-card {
+            background: var(--card2);
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            padding: 17px;
+
+            text-align: center;
+        }
+
+        .extra-card strong {
+            display: block;
+
+            font-size: 22px;
+
+            margin-bottom: 4px;
+        }
+
+        .extra-card span {
+            color: var(--muted);
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            color: #52525b;
+
+            font-size: 11px;
+
+            padding: 20px;
+        }
+
+        /* ANIMATION */
+
+        .pop {
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            main {
+                padding:
+                    40px 15px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .quote-box {
+                min-height: 260px;
+                padding: 25px 18px;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="nav">
+
+            <div class="logo">
+                Random<span>Roast</span>
+            </div>
+
+            <div class="counter">
+                Generated:
+                <strong id="counter">
+                    0
+                </strong>
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                Random<span>Roast</span>
+            </h1>
+
+            <p>
+                Press the button. Accept your fate.
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+
+            <!-- MODES -->
+
+            <div class="modes">
+
+                <button
+                    class="mode active"
+                    data-mode="roast"
+                >
+                    Roast
+                </button>
+
+                <button
+                    class="mode"
+                    data-mode="compliment"
+                >
+                    Compliment
+                </button>
+
+                <button
+                    class="mode"
+                    data-mode="npc"
+                >
+                    NPC Mode
+                </button>
+
+            </div>
+
+
+            <!-- QUOTE -->
+
+            <div class="quote-box">
+
+                <div
+                    id="quote"
+                    class="quote"
+                >
+                    Your brain has been buffering since 2012.
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button
+                    id="generate"
+                    class="main-button"
+                >
+                    ROAST ME
+                </button>
+
+                <button
+                    id="copy"
+                    class="copy-button"
+                >
+                    COPY
+                </button>
+
+            </div>
+
+
+            <div
+                id="copyMessage"
+                class="copy-message"
+            >
+                Copied to clipboard.
+            </div>
+
+
+            <!-- EXTRA STATS -->
+
+            <div class="extra">
+
+                <div class="extra-card">
+
+                    <strong id="modeDisplay">
+                        ROAST
+                    </strong>
+
+                    <span>
+                        Current Mode
+                    </span>
+
+                </div>
+
+                <div class="extra-card">
+
+                    <strong id="total">
+                        0
+                    </strong>
+
+                    <span>
+                        Total Generated
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        RandomRoast © 2026 · Made for fun
+    </footer>
+
+
+    <script>
+
+        /* =========================
+           ELEMENTS
+        ========================= */
+
+        const quote =
+            document.getElementById(
+                "quote"
+            );
+
+        const generateButton =
+            document.getElementById(
+                "generate"
+            );
+
+        const copyButton =
+            document.getElementById(
+                "copy"
+            );
+
+        const copyMessage =
+            document.getElementById(
+                "copyMessage"
+            );
+
+        const counter =
+            document.getElementById(
+                "counter"
+            );
+
+        const total =
+            document.getElementById(
+                "total"
+            );
+
+        const modeDisplay =
+            document.getElementById(
+                "modeDisplay"
+            );
+
+        const modeButtons =
+            document.querySelectorAll(
+                ".mode"
+            );
+
+
+        /* =========================
+           DATA
+        ========================= */
+
+        const roasts = [
+
+            "Your brain has been buffering since 2012.",
+
+            "You bring everyone so much joy... when you leave the room.",
+
+            "Your Wi-Fi has more stability than your decisions.",
+
+            "You have something on your chin. No, the third one down.",
+
+            "You're proof that autocorrect can't fix everything.",
+
+            "Your search history probably needs therapy.",
+
+            "You could lose a staring contest with a loading screen.",
+
+            "Your keyboard deserves a better typist.",
+
+            "You have the confidence of someone who didn't read the instructions.",
+
+            "Even Google doesn't know what you're trying to do.",
+
+            "Your brain said '404: Logic Not Found.'",
+
+            "You're not late. Time just gave up waiting for you.",
+
+            "Your productivity has entered airplane mode.",
+
+            "You make simple tasks look like boss fights.",
+
+            "Your attention span has the battery life of a cheap phone.",
+
+            "You have been online so long that grass has become a myth.",
+
+            "Your computer runs faster when you're not touching it.",
+
+            "You don't need enemies. Your decision-making is doing enough.",
+
+            "You have unlimited potential. Unfortunately, you're using very little of it.",
+
+            "Your plans have more plot holes than a bad movie."
+
+        ];
+
+
+        const compliments = [
+
+            "You actually have your life together. Suspicious.",
+
+            "Your brain is running on premium hardware.",
+
+            "You make difficult things look surprisingly easy.",
+
+            "Your ideas are better than most people's search history.",
+
+            "You have main-character energy today.",
+
+            "You're probably the reason the group project survived.",
+
+            "Your problem-solving skills are seriously underrated.",
+
+            "You somehow make chaos look organized.",
+
+            "You're doing better than you think.",
+
+            "You have excellent taste. Obviously.",
+
+            "Your future self is going to be proud of you.",
+
+            "You are dangerously close to becoming productive.",
+
+            "You learn faster than your Wi-Fi loads.",
+
+            "Your confidence is actually deserved.",
+
+            "You're the friend people call when things go wrong."
+
+        ];
+
+
+        const npcLines = [
+
+            "The NPC looks at you. The NPC says nothing.",
+
+            "Quest updated: Survive another Monday.",
+
+            "You entered the classroom. Nothing happened.",
+
+            "NPC dialogue unlocked: 'Bro, did you do the homework?'",
+
+            "Achievement unlocked: Opened the laptop.",
+
+            "New objective: Pretend to understand the lecture.",
+
+            "Warning: Motivation has left the server.",
+
+            "You found a mysterious USB. Probably don't touch it.",
+
+            "Side quest accepted: Find Wi-Fi.",
+
+            "The teacher is approaching. Act natural.",
+
+            "Critical hit: Your assignment is due tomorrow.",
+
+            "NPC status: Waiting for the bell.",
+
+            "Fast travel unavailable. Walk to the next class.",
+
+            "You gained 5 XP for actually paying attention.",
+
+            "Boss battle started: The final exam."
+
+        ];
+
+
+        /* =========================
+           STATE
+        ========================= */
+
+        let currentMode =
+            localStorage.getItem(
+                "randomRoastMode"
+            ) || "roast";
+
+        let generated =
+            Number(
+                localStorage.getItem(
+                    "randomRoastCount"
+                )
+            ) || 0;
+
+
+        /* =========================
+           UPDATE UI
+        ========================= */
+
+        function updateUI() {
+
+            counter.textContent =
+                generated;
+
+            total.textContent =
+                generated;
+
+            modeDisplay.textContent =
+                currentMode.toUpperCase();
+
+            if (
+                currentMode === "roast"
+            ) {
+
+                generateButton.textContent =
+                    "ROAST ME";
+
+            } else if (
+                currentMode === "compliment"
+            ) {
+
+                generateButton.textContent =
+                    "COMPLIMENT ME";
+
+            } else {
+
+                generateButton.textContent =
+                    "GENERATE NPC";
+
+            }
+
+        }
+
+
+        /* =========================
+           RANDOM ITEM
+        ========================= */
+
+        function randomItem(array) {
+
+            return array[
+                Math.floor(
+                    Math.random() *
+                    array.length
+                )
+            ];
+
+        }
+
+
+        /* =========================
+           GENERATE
+        ========================= */
+
+        function generate() {
+
+            let result;
+
+            if (
+                currentMode === "roast"
+            ) {
+
+                result =
+                    randomItem(roasts);
+
+            } else if (
+                currentMode === "compliment"
+            ) {
+
+                result =
+                    randomItem(
+                        compliments
+                    );
+
+            } else {
+
+                result =
+                    randomItem(
+                        npcLines
+                    );
+
+            }
+
+
+            quote.classList.remove(
+                "pop"
+            );
+
+            void quote.offsetWidth;
+
+            quote.classList.add(
+                "pop"
+            );
+
+
+            quote.textContent =
+                result;
+
+
+            generated++;
+
+            localStorage.setItem(
+                "randomRoastCount",
+                generated
+            );
+
+
+            updateUI();
+
+        }
+
+
+        /* =========================
+           MODE SELECTION
+        ========================= */
+
+        modeButtons.forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        modeButtons.forEach(
+                            item => {
+
+                                item.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                        button.classList.add(
+                            "active"
+                        );
+
+
+                        currentMode =
+                            button.dataset.mode;
+
+
+                        localStorage.setItem(
+                            "randomRoastMode",
+                            currentMode
+                        );
+
+
+                        updateUI();
+
+                        generate();
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================
+           GENERATE BUTTON
+        ========================= */
+
+        generateButton.addEventListener(
+            "click",
+            generate
+        );
+
+
+        /* =========================
+           COPY
+        ========================= */
+
+        copyButton.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        quote.textContent
+                    );
+
+                } catch {
+
+                    const textarea =
+                        document.createElement(
+                            "textarea"
+                        );
+
+                    textarea.value =
+                        quote.textContent;
+
+                    document.body.appendChild(
+                        textarea
+                    );
+
+                    textarea.select();
+
+                    document.execCommand(
+                        "copy"
+                    );
+
+                    textarea.remove();
+
+                }
+
+
+                copyMessage.classList.add(
+                    "show"
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        copyMessage.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    1500
+                );
+
+            }
+        );
+
+
+        /* =========================
+           KEYBOARD SUPPORT
+        ========================= */
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.code === "Space"
+                ) {
+
+                    event.preventDefault();
+
+                    generate();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           RESTORE MODE
+        ========================= */
+
+        modeButtons.forEach(
+            button => {
+
+                if (
+                    button.dataset.mode ===
+                    currentMode
+                ) {
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                } else {
+
+                    button.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           INITIALIZE
+        ========================= */
+
+        updateUI();
+
+    </script>
+
+</body>
+</html>
